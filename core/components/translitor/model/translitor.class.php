@@ -43,9 +43,9 @@ class translitor
 
     protected  function charsArray()
     {
-        //$charsArray;
+        static $charsArray = null;
 
-        if (isset($charsArray)) {
+        if ($charsArray !== null) {
             return $charsArray;
         }
 
@@ -170,9 +170,9 @@ class translitor
 
     protected  function languageSpecificCharsArray($language)
     {
-        //$languageSpecific;
+        static $languageSpecific = null;
 
-        if (! isset($languageSpecific)) {
+        if ($languageSpecific === null) {
             $languageSpecific = [
                 'bg' => [
                     ['х', 'Х', 'щ', 'Щ', 'ъ', 'Ъ', 'ь', 'Ь'],
